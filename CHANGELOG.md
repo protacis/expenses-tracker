@@ -5,6 +5,13 @@ Format: `[vX.Y.Z] YYYY-MM-DD — Description`
 
 ---
 
+## [v3.5.1] 2026-08-11 — Show converted amount on foreign-currency rows
+
+### Fixes
+- **Day totals looked wrong when a day mixed currencies.** The per-day total is converted into the family's basic currency, but each row was printed in its own currency — so a day with, say, AED 94 + €36 showed rows adding to "130" above a total of AED 246.68. Nothing was miscalculated; the numbers just couldn't be seen to add up. Rows in a currency other than the basic one now show the converted value underneath (`≈ AED 152.68`), so the day total visibly matches its rows.
+
+---
+
 ## [v3.5.0] 2026-08-02 — Daily spend chart: last-month comparison + real axes
 
 ### Changes

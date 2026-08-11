@@ -184,6 +184,7 @@
     .expense-right{text-align:right;flex-shrink:0;max-width:130px}
     .expense-amount{font-size:15px;font-weight:700}
     .expense-sub{font-size:10px;color:var(--sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .expense-sub.conv{color:var(--text);opacity:.72;font-weight:600}
     .expense-del,.expense-edit{width:26px;height:26px;border-radius:50%;border:none;background:transparent;color:var(--sub);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
     .expense-del{font-size:16px}
     .expense-del:active{color:var(--danger)}
@@ -625,7 +626,7 @@
         <button class="btn-primary" onclick="exportCSV()" style="margin-top:0">Export to CSV</button>
         <button class="btn-primary" onclick="leaveFamily()" style="margin-top:10px;background:transparent;color:var(--danger);border:1.5px solid var(--danger)">Leave / Switch family</button>
         <button class="btn-primary" onclick="checkForUpdates()" style="margin-top:10px;background:transparent;color:var(--accent);border:1.5px solid var(--accent)">🔄 Check for updates</button>
-        <p style="font-size:11px;color:var(--sub);margin-top:24px;text-align:center">Expenses App <strong>v3.5.0</strong> · deployed <strong>2026-08-02 08:35</strong> · <a href="https://github.com/protacis/claude-code-projects/blob/master/CHANGELOG.md" target="_blank" style="color:var(--accent);text-decoration:none">Changelog</a></p>
+        <p style="font-size:11px;color:var(--sub);margin-top:24px;text-align:center">Expenses App <strong>v3.5.1</strong> · deployed <strong>2026-08-11 08:28</strong> · <a href="https://github.com/protacis/claude-code-projects/blob/master/CHANGELOG.md" target="_blank" style="color:var(--accent);text-decoration:none">Changelog</a></p>
       </div></div>
     </div>
     <!-- About -->
@@ -2052,7 +2053,7 @@ async function renderHome() {
     <div class="home-edit-bar"><span>Drag the tiles to reorder · tap × to hide</span><button class="home-edit-done" onclick="toggleHomeEdit()">Done</button></div>
     <div class="bento-grid">${visibleKeys.map(k=>T[k]).join('')}</div>
     ${homeEditMode?`<div class="tray"><div class="tray-label">Hidden tiles — tap to bring back</div>${hiddenKeys.length?hiddenKeys.map(k=>`<button class="tray-chip" onclick="showHomeTile('${k}')">+ ${TILE_LABELS[k]||k}</button>`).join(''):'<div class="tray-empty">Nothing hidden</div>'}</div>`:''}
-    <p style="font-size:11px;color:var(--sub);text-align:center;margin-top:6px">v3.5.0 · 2026-08-02 08:35</p>
+    <p style="font-size:11px;color:var(--sub);text-align:center;margin-top:6px">v3.5.1 · 2026-08-11 08:28</p>
   `;
   setupTileDrag();
 
@@ -2490,6 +2491,7 @@ function renderList(items,isFiltered=false) {
         <div class="expense-info"><div class="expense-desc">${escHtml(e.desc)}</div><div class="expense-meta">${metaBits.join(' · ')}</div>${tagsHtml}</div>
         <div class="expense-right">
           <div class="expense-amount">${fmt(e.amount,cur)}</div>
+          ${cur!==primCur?`<div class="expense-sub conv">≈ ${fmt(convertCur(e.amount,cur,primCur),primCur)}</div>`:''}
           ${secondaryAmt(toEur(e.amount,cur),cur)?`<div class="expense-sub">(${secondaryAmt(toEur(e.amount,cur),cur)})</div>`:''}
           <div class="expense-sub">${escHtml(whoLine)}</div>
         </div>
@@ -3167,7 +3169,7 @@ async function startDemo() {
   if(r){ localStorage.removeItem('_rejoin'); localStorage.setItem('familyId',r); }
 })();
 
-const _THIS_VERSION = '08:35';
+const _THIS_VERSION = '08:28';
 let _latestVersion = null;
 fetch('/version.json?t=' + Date.now(), { cache: 'no-store' })
   .then(r => r.json())

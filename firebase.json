@@ -5,7 +5,9 @@
   "hosting": {
     "public": ".",
     "ignore": [
-      "firebase.json", ".firebaserc", "deploy.js"
+      "firebase.json", ".firebaserc", "deploy*.js",
+      "*firebase-adminsdk*.json", "*.pdf",
+      "**/.*", "**/.*/**"
     ],
     "headers": [
       { "source": "/expenses.html", "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }] },

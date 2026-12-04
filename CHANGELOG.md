@@ -5,6 +5,67 @@ Format: `[vX.Y.Z] YYYY-MM-DD — Description`
 
 ---
 
+## [v3.7.1] 2026-12-04 — Tapping a row no longer opens Edit
+
+### Changes
+- A tap on a List row now shows **Edit · Repeat today · Delete** under it, so a stray touch changes nothing. A second tap closes them; only one row is open at a time. Swipes work as before.
+
+---
+
+## [v3.7.0] 2026-12-04 — New List, Stats and Settings; repeat expenses
+
+### Features
+- **Repeat an expense:** recent ones appear above the amount in Add; a List row can be swiped right; Edit has "Repeat today". All open Add filled in, dated today.
+- **Category from store:** typing a store used before picks its category (or suggests it if you already chose one).
+- **Compared with last month:** Stats shows what went up and down per category (same days for the running month).
+- **Without fixed costs:** a Stats switch that leaves out entries matching Settings → Recurring.
+
+### Changes
+- **List:** the total counts only what is dated up to today; later entries are listed faded under "Upcoming". Tap a row to edit, swipe left to delete. Filters sit behind one button.
+- **Stats:** tabs for Categories, People, Stores & tags; share bars replace the donut; upcoming entries are not counted.
+- **Settings:** line icons, grouped into Money, Family and App.
+- The "+" button is shown on every tab.
+
+### Fixes
+- Between midnight and 04:00 (UTC+4) "today" resolved to yesterday, because it was taken from UTC.
+- Adding from Stats now refreshes the figures straight away.
+
+---
+
+## [v3.6.0] 2026-12-04 — New Home layout and app icon
+
+### Changes
+- **Home redesign:** the monthly total is a large accent card that now includes the budget bar (% used, amount left or over) and the comparison with last month. The separate Budget tile is gone.
+- "Per day" and "Upcoming" are two small cards under it; top categories are rows with a tinted icon square and a thin bar.
+- Flat cards, sentence-case labels, line icons for edit and notifications, accent-coloured charts.
+- **Bottom menu:** the "+" button sits in the centre (still shown on Home and List only).
+- **New app icon** (wallet), with PNG versions for phone home screens.
+
+---
+
+## [v3.5.4] 2026-12-04 — Home counts only what has been spent so far
+
+### Fixes
+- **"Total spent" included future-dated expenses.** Home now counts as spent only entries dated up to today (total, budget, count, top categories, biggest expense, spent together). Later-dated entries appear under the total as "+ X upcoming (n)" and join the totals when their date arrives.
+- The vs-last-month badge now also shows the previous month's amount for the same days, so the comparison can be checked.
+
+---
+
+## [v3.5.3] 2026-10-22 — Fix: "Add this month" on pending recurring did nothing
+
+### Fixes
+- **Recurring pending → Review → "Add this month" / "Skip" silently did nothing.** Recurring expenses saved through the app don't store their own `id` in Firebase (it's the push key), so after a reload the pending list had no ids and the buttons called `addPendingRecurring('undefined')`, which returned without doing anything. Ids are now taken from the Firebase key when the recurring list is loaded. (The demo family hid this because its seeded recurring records carry an explicit `id`.)
+
+---
+
+## [v3.5.2] 2026-08-15 — Monthly pace chart: cumulative comparison + projection
+
+### New features
+- **"Monthly pace" chart on Home** — a new tile next to Daily spend, showing this month's *cumulative* spend against last month's full cumulative line, plus a dashed projection continuing from today's run-rate through the rest of the month. Follows the same show/hide and reorder rules as the other Home tiles
+- The projection's run-rate excludes the single largest expense so far (e.g. rent) — otherwise a one-off bill inflates the projected trend for every remaining day of the month
+
+---
+
 ## [v3.5.1] 2026-08-11 — Show converted amount on foreign-currency rows
 
 ### Fixes

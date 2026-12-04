@@ -6,7 +6,7 @@ const zlib   = require('zlib');
 
 const SA_KEY  = path.join(__dirname, 'expenses-558cd-firebase-adminsdk-fbsvc-d59934c14b.json');
 const SITE    = 'expenses-558cd';
-const FILES   = ['expenses.html', 'version.json', 'manifest.json', 'icon.svg', 'sw.js'];
+const FILES   = ['expenses.html', 'version.json', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'sw.js'];
 
 function b64url(buf) {
   return (Buffer.isBuffer(buf) ? buf : Buffer.from(buf))
